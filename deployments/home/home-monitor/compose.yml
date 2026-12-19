@@ -33,7 +33,7 @@ services:
 
   scrutiny:
     container_name: scrutiny
-    image: ghcr.io/analogj/scrutiny:v0.9.3-omnibus@sha256:2f3d23edadf6d12f9c26d16808bd8620852a37dd3074e814352a2328d48fccb0
+    image: ghcr.io/analogj/scrutiny:v0.11.0-omnibus@sha256:076dcf959cc4565ad5d401d75132ea019a42a7e539ec95a6d6b68f88e7f82b5e
     restart: unless-stopped
     cap_add:
       - SYS_RAWIO
