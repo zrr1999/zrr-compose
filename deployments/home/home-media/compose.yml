@@ -3,7 +3,7 @@ name: home-media
 services:
   alist:
     container_name: alist
-    image: xhofe/alist:v3.61.0@sha256:29502955e86f39d4215f78d18d42d085a1b560180e7a8958041cfb83ee05e2c4
+    image: xhofe/alist:v3.70.0@sha256:c9416f8244a2fbde1fac1ad393f82f9b503cd79fd738022870cda09dee486832
     restart: unless-stopped
     env_file:
       - path: /etc/zrr-compose/env/alist.env
