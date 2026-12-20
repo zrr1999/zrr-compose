@@ -1,0 +1,34 @@
+default_install_hook_types = ["pre-commit", "commit-msg"]
+default_stages = ["pre-commit"]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "check-added-large-files" },
+  { id = "check-case-conflict" },
+  { id = "check-yaml" },
+  { id = "check-json", exclude = "^\\.vscode/.*\\.json$" },
+  { id = "check-toml" },
+  { id = "check-merge-conflict" },
+  { id = "detect-private-key" },
+  { id = "end-of-file-fixer", args = ["--check"] },
+  { id = "mixed-line-ending", args = ["--fix=no"] },
+  { id = "trailing-whitespace", args = ["--check"] },
+]
+
+[[repos]]
+repo = "https://github.com/zizmorcore/zizmor-pre-commit"
+rev = "v1.31.1"
+hooks = [{ id = "zizmor", args = ["--offline", "--min-severity", "medium"] }]
+
+[[repos]]
+repo = "https://github.com/zendev-lab/zendev"
+rev = "66d020624b6d3e318c3e5c26acab29458998b74d"  # frozen: v0.6.0
+hooks = [{ id = "zendev-message-check", args = ["--profile", "zendev"], stages = ["commit-msg"] }]
+
+[[repos]]
+repo = "local"
+hooks = [
+  { id = "spark-loopback-proxy", name = "spark loopback proxy", entry = "node scripts/check-spark-loopback-proxy.mjs", language = "system", pass_filenames = false },
+  { id = "compose-contract", name = "compose contract", entry = "ruby scripts/check-compose.rb", language = "system", pass_filenames = false },
+]
