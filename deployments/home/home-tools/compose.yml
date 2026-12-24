@@ -108,7 +108,7 @@ services:
 
   miniflux:
     container_name: miniflux
-    image: miniflux/miniflux:2.3.3@sha256:49d7b60987616387c306a8023087b31f2c9b7b21288b523026cb04058e8b6dbb
+    image: miniflux/miniflux:2.3.7@sha256:7dee4a95e5b8a954f95568d5ac9dac4571e7ff41a4432cbe9d59d5f8e4b0a58a
     restart: unless-stopped
     env_file:
       - path: /etc/zrr-compose/env/miniflux.env
